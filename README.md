@@ -73,6 +73,14 @@ jupyter notebook job_posting_label_classifier.ipynb
 
 `requirements.txt` holds the versions the notebook pins. Note that the saved Colab run printed numpy 2.4.6, because Colab kept its own numpy after the install step.
 
+## What I learned building it
+
+- **Measure the right thing.** Employment type is mostly full-time, so accuracy looked fine while small classes were missed. Macro-F1 exposed that.
+- **Evaluation design matters as much as the model.** Splitting by employer proxy kept the model from scoring well by memorizing repeated company boilerplate.
+- **More complex is not always better.** Title features helped experience and phrase features helped employment, but a tuned education model did not beat the simpler baseline under repeated cross validation, so the baseline stayed.
+- **A clear explanation is not a correct answer.** Changing "full-time" to "part-time" lowered the Full-time score but did not flip the label, and a vague posting still got a confident Entry level prediction. That is why every prediction is routed for source verification.
+- **Reproducibility takes work.** Pinned versions, fixed seeds and a clean rerun caught a missing install step and a sensitivity test that changed two words instead of one.
+
 ## Limitations
 
 - Macro-F1 around .56 to .60 means the model is wrong often enough that a person should check every label. It is a decision aid, not an automated labeler.
